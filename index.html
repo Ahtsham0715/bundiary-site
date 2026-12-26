@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bun Diary: Cute Diary with Lock, Mood Tracker and Goal Tracker</title>
+<meta name="description" content="Bun Diary is a cute diary app with lock, mood tracker and goal tracker. Write or just talk, grow your bunny with every page, and keep everything private on your phone.">
+<meta name="theme-color" content="#FF8FA3">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bun Diary: Cute Diary with Lock, Mood Tracker and Goals">
+<meta property="og:description" content="A cozy diary and mood journal with a bunny that grows as you write. Voice diary, widgets, goals and a private lock.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Bun Diary",
+  "description": "A cute diary app with lock, mood tracker and goal tracker, with a bunny that grows as you write.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Android, iOS",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+@font-face { font-family: Nunito; src: url("assets/nunito.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
+:root {
+  --ink: #4A3F4D; --soft: #8A7C8C; --pink: #FF8FA3; --peach: #FFC2A8; --deep: #E9577E;
+  --bg: #FFF6F2; --card: #FFFFFF; --line: #F3E3E1;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Nunito, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); font-size: 18px; line-height: 1.6; font-weight: 600; }
+a { color: var(--deep); }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; font-weight: 900; }
+
+header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 22px; color: var(--ink); text-decoration: none; }
+.brand img { width: 44px; height: 44px; border-radius: 12px; }
+nav a { margin-left: 22px; font-weight: 800; text-decoration: none; color: var(--soft); font-size: 16px; }
+nav a:hover { color: var(--deep); }
+
+.hero { background: linear-gradient(135deg, #FFD9C4 0%, #FFA9B3 55%, #FF819D 100%); border-radius: 40px; margin-top: 6px; padding: 64px 56px 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: end; overflow: hidden; position: relative; }
+.hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.18); }
+.hero::before { width: 420px; height: 420px; right: -120px; top: -140px; }
+.hero::after { width: 260px; height: 260px; left: -90px; bottom: -110px; }
+.hero > * { position: relative; z-index: 1; }
+.hero-text { padding-bottom: 64px; }
+.hero h1 { font-size: clamp(38px, 5.4vw, 62px); color: #fff; text-shadow: 0 3px 0 rgba(194,69,106,.22); }
+.hero p { font-size: 21px; color: #6E2A43; font-weight: 700; margin: 18px 0 28px; max-width: 30em; }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.store { display: inline-flex; flex-direction: column; justify-content: center; min-width: 190px; padding: 10px 22px; border-radius: 16px; background: #3D2F3A; color: #fff; text-decoration: none; line-height: 1.2; }
+.store small { font-size: 12px; font-weight: 700; opacity: .8; }
+.store b { font-size: 19px; font-weight: 900; }
+.store[aria-disabled="true"] { cursor: default; }
+.note { font-size: 15px; color: #7A2E48; margin-top: 14px; font-weight: 700; }
+.hero-shot { align-self: end; justify-self: center; width: min(330px, 100%); border-radius: 36px 36px 0 0; border: 10px solid #3D2F3A; border-bottom: 0; overflow: hidden; height: 470px; box-shadow: 0 30px 60px rgba(120,30,60,.28); background: #fff; }
+.hero-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform: scale(1.38); transform-origin: 50% 62%; }
+
+section { padding: 76px 0 0; }
+.kicker { color: var(--deep); font-weight: 900; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+h2 { font-size: clamp(30px, 4vw, 42px); margin-top: 8px; }
+.lead { color: var(--soft); max-width: 36em; margin: 14px 0 0; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+.card { background: var(--card); border-radius: 28px; padding: 26px; box-shadow: 0 10px 30px rgba(255,143,163,.12); }
+.card .emoji { font-size: 34px; line-height: 1; }
+.card h3 { font-size: 21px; margin: 14px 0 6px; }
+.card p { margin: 0; color: var(--soft); font-size: 16.5px; }
+
+.shots { display: flex; gap: 18px; overflow-x: auto; padding: 34px 24px 20px; margin: 0 -24px; scroll-snap-type: x mandatory; }
+.shots img { width: 250px; height: auto; flex: none; border-radius: 26px; scroll-snap-align: center; box-shadow: 0 14px 34px rgba(120,30,60,.16); }
+
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 34px; }
+.plans ul { margin: 14px 0 0; padding-left: 22px; color: var(--soft); font-size: 16.5px; }
+.plans li { margin: 4px 0; }
+.plus { background: linear-gradient(135deg, #FFF0E8, #FFE0E7); }
+.price { font-weight: 900; color: var(--deep); }
+
+details { background: var(--card); border-radius: 20px; padding: 18px 22px; margin-top: 12px; }
+summary { cursor: pointer; font-weight: 900; font-size: 18.5px; }
+details p { margin: 10px 0 0; color: var(--soft); font-size: 16.5px; }
+.faq { margin-top: 28px; }
+
+footer { margin-top: 84px; padding: 34px 0 44px; border-top: 2px solid var(--line); color: var(--soft); font-size: 15.5px; display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: space-between; }
+footer a { color: var(--soft); font-weight: 800; }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  nav a:not(.keep) { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 44px 26px 0; border-radius: 30px; }
+  .hero-text { padding-bottom: 8px; }
+  .hero-shot { height: 380px; }
+  .grid, .plans { grid-template-columns: 1fr; }
+  section { padding-top: 60px; }
+}
+@media (min-width: 861px) and (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="44" height="44">Bun Diary</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#plus">Free and Plus</a>
+    <a href="#faq">Questions</a>
+    <a class="keep" href="privacy.html">Privacy</a>
+  </nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="hero-text">
+    <h1>The cute diary that grows with you</h1>
+    <p>Bun Diary is a diary with lock, a mood tracker and a goal tracker in one cozy journal app. Write a few lines or just talk, and your bunny grows with every page.</p>
+    <div class="stores">
+      <span class="store" aria-disabled="true"><small>Coming soon to</small><b>Google Play</b></span>
+      <span class="store" aria-disabled="true"><small>Coming soon to the</small><b>App Store</b></span>
+    </div>
+    <p class="note">Free to use. Your diary stays on your phone, with no account.</p>
+  </div>
+  <div class="hero-shot"><img src="assets/1-home.jpg" alt="Bun Diary home screen with the bunny, a 10 day streak and today's entry"></div>
+</div>
+
+<section id="features">
+  <div class="kicker">Diary, journal, mood and goals</div>
+  <h2>Everything a daily journal needs, and a bun</h2>
+  <p class="lead">Most diary apps are easy to start and easy to forget. Bun Diary gives you small, kind reasons to come back each day.</p>
+  <div class="grid">
+    <div class="card"><div class="emoji">🐰</div><h3>A bunny that grows</h3><p>Your bun hatches from a sleepy egg and grows as you write. Each new day uncovers a little treasure for your shelf.</p></div>
+    <div class="card"><div class="emoji">🎙️</div><h3>Voice diary</h3><p>Tap the mic and talk. Your words appear as text, so you can keep a journal even on tired days.</p></div>
+    <div class="card"><div class="emoji">😊</div><h3>Mood tracker</h3><p>Log how you feel in one tap. See your moods in a calendar, in charts and in a Year in Pixels.</p></div>
+    <div class="card"><div class="emoji">🎯</div><h3>Goal and habit tracker</h3><p>Set goals with a target, check in as you go and watch the bar fill. A weekly writing goal keeps the habit going.</p></div>
+    <div class="card"><div class="emoji">🔒</div><h3>Private diary with lock</h3><p>Lock your diary with a PIN and your fingerprint or face. Entries are stored on your device, not on our servers.</p></div>
+    <div class="card"><div class="emoji">🧩</div><h3>Home screen widgets</h3><p>See your bun and streak, tap a mood, or start writing from today's prompt without opening the app.</p></div>
+    <div class="card"><div class="emoji">📸</div><h3>Photos, tags and prompts</h3><p>Add pictures and tags to any entry. Daily journal prompts help when you do not know what to write.</p></div>
+    <div class="card"><div class="emoji">💌</div><h3>Share as a picture</h3><p>Turn any entry into a pretty card, sized for posts, squares and stories. You choose what it shows.</p></div>
+    <div class="card"><div class="emoji">🗂️</div><h3>Backup you control</h3><p>Save your whole diary, photos and goals included, to one file. Restore it on a new phone any time.</p></div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="kicker">A look inside</div>
+  <h2>Soft colours, clear screens</h2>
+  <div class="shots">
+    <img src="assets/1-home.jpg" loading="lazy" width="619" height="1100" alt="Home screen: a cute diary that grows with you">
+    <img src="assets/2-editor.jpg" loading="lazy" width="619" height="1100" alt="Editor: write or just talk with the voice diary">
+    <img src="assets/3-goals.jpg" loading="lazy" width="619" height="1100" alt="Goals: set goals and track progress">
+    <img src="assets/4-calendar.jpg" loading="lazy" width="619" height="1100" alt="Mood tracker and calendar">
+    <img src="assets/5-insights.jpg" loading="lazy" width="619" height="1100" alt="Insights: moods and streaks">
+    <img src="assets/6-bun.jpg" loading="lazy" width="619" height="1100" alt="Grow your diary pet and collect treasures">
+  </div>
+</section>
+
+<section id="plus">
+  <div class="kicker">Free and Plus</div>
+  <h2>Free to keep a diary. Plus if you want more.</h2>
+  <div class="plans">
+    <div class="card">
+      <h3>Bun Diary</h3>
+      <p class="price">Free</p>
+      <ul>
+        <li>Writing, voice diary, mood tracker and lock</li>
+        <li>Widgets, reminders and backups</li>
+        <li>Up to 5 photos per entry and 3 goals at a time</li>
+        <li>Four colour themes</li>
+        <li>A few quiet ads while you browse, never while you write</li>
+      </ul>
+    </div>
+    <div class="card plus">
+      <h3>Bun Diary Plus</h3>
+      <p class="price">Monthly, yearly or one-time</p>
+      <ul>
+        <li>No ads</li>
+        <li>Unlimited goals and photos</li>
+        <li>Six extra themes and six bun colours</li>
+        <li>Four extra prompt packs, including gratitude</li>
+        <li>A second rest day each week for your streak</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="kicker">Questions</div>
+  <h2>Good to know</h2>
+  <div class="faq">
+    <details><summary>Is my diary private?</summary><p>Yes. Your entries, photos, moods and goals are stored only on your phone. There is no account, and we run no server that receives your diary. You can add a PIN and fingerprint or face lock.</p></details>
+    <details><summary>Does Bun Diary work offline?</summary><p>Yes. Writing, mood tracking, goals and the lock all work without a connection. Voice typing may need a connection, depending on your phone.</p></details>
+    <details><summary>What happens if I miss a day?</summary><p>Nothing bad. Your streak allows a rest day each week, and your bun never gets sad. It simply waits for you.</p></details>
+    <details><summary>Can I move my diary to a new phone?</summary><p>Yes. Make a backup file in Settings, move it to the new phone and restore it there. Photos and goals are included.</p></details>
+    <details><summary>Are there ads?</summary><p>The free version shows a small number of ads on browsing screens only, never in the editor or on the lock screen. Bun Diary Plus removes them.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Bun Diary</span>
+  <span><a href="privacy.html">Privacy policy</a></span>
+</footer>
+
+</div>
+</body>
+</html>
